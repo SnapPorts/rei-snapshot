@@ -473,7 +473,7 @@ public class EntryStacksRegionWidget<T extends RegionEntry<T>> extends WidgetWit
             double x = position.x - 8;
             double y = position.y + scrolling.scrollAmount() - 8;
             
-            return Mth.clamp(entriesPoints.stream()
+            return me.shedaniel.rei.api.common.util.SafeMath.clamp(entriesPoints.stream()
                             .filter(value -> {
                                 double otherY = value.getB().y;
                                 

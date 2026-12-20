@@ -96,7 +96,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
@@ -269,24 +268,12 @@ public class DefaultClientPlugin implements REIClientPlugin, BuiltinClientPlugin
         });
         
         Set<Item> axes = Sets.newHashSet(), hoes = Sets.newHashSet(), shovels = Sets.newHashSet();
-        EntryRegistry.getInstance().getEntryStacks().filter(stack -> stack.getValueType() == ItemStack.class).map(stack -> ((ItemStack) stack.getValue()).getItem()).forEach(item -> {
-            if (item instanceof AxeItem && axes.add(item)) {
-                registry.addWorkstations(STRIPPING, EntryStacks.of(item));
-                registry.addWorkstations(WAX_SCRAPING, EntryStacks.of(item));
-                registry.addWorkstations(OXIDATION_SCRAPING, EntryStacks.of(item));
         for (EntryStack<?> stack : EntryIngredients.ofItemTag(ItemTags.AXES)) {
             if (axes.add(stack.<ItemStack>castValue().getItem())) {
                 registry.addWorkstations(STRIPPING, stack);
                 registry.addWorkstations(WAX_SCRAPING, stack);
                 registry.addWorkstations(OXIDATION_SCRAPING, stack);
             }
-            if (item instanceof HoeItem && hoes.add(item)) {
-                registry.addWorkstations(TILLING, EntryStacks.of(item));
-            }
-            if (item instanceof ShovelItem && shovels.add(item)) {
-                registry.addWorkstations(PATHING, EntryStacks.of(item));
-            }
-        });
         }
         for (EntryStack<?> stack : getTag(Identifier.fromNamespaceAndPath("c", "axes"))) {
             if (axes.add(stack.<ItemStack>castValue().getItem())) {
@@ -385,26 +372,20 @@ public class DefaultClientPlugin implements REIClientPlugin, BuiltinClientPlugin
 //        for (Map.Entry<Item, Integer> entry : AbstractFurnaceBlockEntity.getFuel().entrySet()) {
 //            registry.add(new DefaultFuelDisplay(Collections.singletonList(EntryIngredients.of(entry.getKey())), Collections.emptyList(), entry.getValue()));
 //        }
-        if (ComposterBlock.COMPOSTABLES.isEmpty()) {
-            ComposterBlock.bootStrap();
         List<Item> compostableItems = new ArrayList<>();
         for (Item item : BuiltInRegistries.ITEM) {
             if (item.components().has(DataComponents.COMPOSTABLE)) {
                 compostableItems.add(item);
             }
         }
-        Iterator<List<EntryIngredient>> iterator = Iterators.partition(ComposterBlock.COMPOSTABLES.object2FloatEntrySet().stream().sorted(Map.Entry.comparingByValue()).map(entry -> EntryIngredients.of(entry.getKey())).iterator(), 35);
         Iterator<List<EntryIngredient>> iterator = Iterators.partition(compostableItems.stream().map(EntryIngredients::of).iterator(), 35);
         while (iterator.hasNext()) {
             List<EntryIngredient> entries = iterator.next();
             registry.add(new DefaultCompostingDisplay(entries, Collections.singletonList(EntryIngredients.of(new ItemStack(Items.BONE_MEAL)))));
         }
-        DummyAxeItem.getStrippedBlocksMap().entrySet().stream().sorted(Comparator.comparing(b -> BuiltInRegistries.BLOCK.getKey(b.getKey()))).forEach(set -> {
         getStrippedBlocksMap().entrySet().stream().sorted(Comparator.comparing(b -> BuiltInRegistries.BLOCK.getKey(b.getKey()))).forEach(set -> {
             registry.add(new DefaultStrippingDisplay(EntryStacks.of(set.getKey()), EntryStacks.of(set.getValue())));
         });
-        DummyShovelItem.getPathBlocksMap().entrySet().stream().sorted(Comparator.comparing(b -> BuiltInRegistries.BLOCK.getKey(b.getKey()))).forEach(set -> {
-            registry.add(new DefaultPathingDisplay(EntryStacks.of(set.getKey()), EntryStacks.of(set.getValue().getBlock())));
         getPathBlocksMap().entrySet().stream().sorted(Comparator.comparing(b -> BuiltInRegistries.BLOCK.getKey(b.getKey()))).forEach(set -> {
             registry.add(new DefaultPathingDisplay(EntryStacks.of(set.getKey()), EntryStacks.of(set.getValue())));
         });
@@ -422,45 +403,6 @@ public class DefaultClientPlugin implements REIClientPlugin, BuiltinClientPlugin
         WeatheringCopper.PREVIOUS_BY_BLOCK.get().entrySet().stream().sorted(Comparator.comparing(b -> BuiltInRegistries.BLOCK.getKey(b.getKey()))).forEach(set -> {
             registry.add(new DefaultOxidationScrapingDisplay(EntryStacks.of(set.getKey()), EntryStacks.of(set.getValue())));
         });
-        if (Platform.isFabric()) {
-            Set<Holder<Potion>> potions = Collections.newSetFromMap(new LinkedTreeMap<>(Comparator.comparing(Holder::getRegisteredName), false));
-            PotionBrewing brewing = Minecraft.getInstance().level.potionBrewing();
-            for (Ingredient container : brewing.containers) {
-                for (PotionBrewing.Mix<Potion> mix : brewing.potionMixes) {
-                    Holder<Potion> from = mix.from();
-                    Ingredient ingredient = mix.ingredient();
-                    Holder<Potion> to = mix.to();
-                    EntryIngredient base = EntryIngredients.ofIngredient(container)
-                            .map(stack -> {
-                                EntryStack<?> copied = stack.copy();
-                                copied.<ItemStack>castValue().set(DataComponents.POTION_CONTENTS, new PotionContents(from));
-                                return copied;
-                            });
-                    EntryIngredient output = EntryIngredients.ofIngredient(container)
-                            .map(stack -> {
-                                EntryStack<?> copied = stack.copy();
-                                copied.<ItemStack>castValue().set(DataComponents.POTION_CONTENTS, new PotionContents(to));
-                                return copied;
-                            });
-                    registerBrewingRecipe(base, EntryIngredients.ofIngredient(ingredient), output);
-                    potions.add(from);
-                    potions.add(to);
-                }
-            }
-            for (Holder<Potion> potion : potions) {
-                for (PotionBrewing.Mix<Item> mix : brewing.containerMixes) {
-                    Holder<Item> from = mix.from();
-                    Ingredient ingredient = mix.ingredient();
-                    Holder<Item> to = mix.to();
-                    ItemStack baseStack = new ItemStack(from);
-                    baseStack.set(DataComponents.POTION_CONTENTS, new PotionContents(potion));
-                    EntryIngredient base = EntryIngredients.of(baseStack);
-                    ItemStack output = new ItemStack(to);
-                    output.set(DataComponents.POTION_CONTENTS, new PotionContents(potion));
-                    registerBrewingRecipe(base, EntryIngredients.ofIngredient(ingredient), EntryIngredients.of(output));
-                }
-            }
-        } else {
         if (!Platform.isFabric()) {
             registerForgePotions(registry, this);
         }
@@ -589,9 +531,6 @@ public class DefaultClientPlugin implements REIClientPlugin, BuiltinClientPlugin
         return -100;
     }
     
-    public static class DummyShovelItem extends ShovelItem {
-        public DummyShovelItem(ToolMaterial material, float damage, float speed, Properties properties) {
-            super(material, damage, speed, properties);
     public static Map<Block, Block> getStrippedBlocksMap() {
         Map<Block, Block> map = new HashMap<>();
         addStripped(map, Blocks.OAK_LOG, Blocks.STRIPPED_OAK_LOG);
@@ -608,8 +547,6 @@ public class DefaultClientPlugin implements REIClientPlugin, BuiltinClientPlugin
         addStripped(map, Blocks.DARK_OAK_WOOD, Blocks.STRIPPED_DARK_OAK_WOOD);
         addStripped(map, Blocks.PALE_OAK_LOG, Blocks.STRIPPED_PALE_OAK_LOG);
         addStripped(map, Blocks.PALE_OAK_WOOD, Blocks.STRIPPED_PALE_OAK_WOOD);
-        addStripped(map, Blocks.POPLAR_LOG, Blocks.STRIPPED_POPLAR_LOG);
-        addStripped(map, Blocks.POPLAR_WOOD, Blocks.STRIPPED_POPLAR_WOOD);
         addStripped(map, Blocks.MANGROVE_LOG, Blocks.STRIPPED_MANGROVE_LOG);
         addStripped(map, Blocks.MANGROVE_WOOD, Blocks.STRIPPED_MANGROVE_WOOD);
         addStripped(map, Blocks.CHERRY_LOG, Blocks.STRIPPED_CHERRY_LOG);
@@ -626,15 +563,7 @@ public class DefaultClientPlugin implements REIClientPlugin, BuiltinClientPlugin
         if (unstripped != null && stripped != null) {
             map.put(unstripped, stripped);
         }
-        
-        public static Map<Block, BlockState> getPathBlocksMap() {
-            return FLATTENABLES;
-        }
     }
-    
-    public static class DummyAxeItem extends AxeItem {
-        public DummyAxeItem(ToolMaterial material, float damage, float speed, Properties properties) {
-            super(material, damage, speed, properties);
 
     public static Map<Block, Block> getPathBlocksMap() {
         Map<Block, Block> map = new HashMap<>();
@@ -643,10 +572,6 @@ public class DefaultClientPlugin implements REIClientPlugin, BuiltinClientPlugin
             if (b != null && path != null) {
                 map.put(b, path);
             }
-        }
-        
-        public static Map<Block, Block> getStrippedBlocksMap() {
-            return STRIPPABLES;
         }
         return map;
     }

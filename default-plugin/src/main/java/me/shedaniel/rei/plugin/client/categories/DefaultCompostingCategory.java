@@ -99,9 +99,6 @@ public class DefaultCompostingCategory implements DisplayCategory<DefaultCompost
                 EntryIngredient entryIngredient = stacks.size() > i ? stacks.get(i) : EntryIngredient.empty();
                 if (!entryIngredient.isEmpty() && entryIngredient.get(0).getType() == VanillaEntryTypes.ITEM) {
                     ItemStack firstStack = entryIngredient.get(0).castValue();
-                    float chance = ComposterBlock.COMPOSTABLES.getFloat(firstStack.getItem());
-                    if (chance > 0.0f) {
-                        entryIngredient = entryIngredient.map(stack -> stack.copy().tooltip(Component.translatable("text.rei.composting.chance", Mth.clamp(Mth.floor(chance * 100), 0, 100)).withStyle(ChatFormatting.YELLOW)));
                     if (firstStack.has(DataComponents.COMPOSTABLE)) {
                         entryIngredient = entryIngredient.map(stack -> stack.copy().tooltip(Component.translatable("category.rei.composting").withStyle(ChatFormatting.YELLOW)));
                     }

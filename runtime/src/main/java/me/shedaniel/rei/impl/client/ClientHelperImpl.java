@@ -204,7 +204,7 @@ public class ClientHelperImpl implements ClientHelper {
             AbstractContainerMenu menu = Minecraft.getInstance().player.containerMenu;
             EntryStack<ItemStack> copy = entry.copy();
             if (!menu.getCarried().isEmpty() && EntryStacks.equalsExact(EntryStacks.of(menu.getCarried()), copy)) {
-                copy.getValue().setCount(Mth.clamp(copy.getValue().getCount() + menu.getCarried().getCount(), 1, copy.getValue().getMaxStackSize()));
+                copy.getValue().setCount(me.shedaniel.rei.api.common.util.SafeMath.clamp(copy.getValue().getCount() + menu.getCarried().getCount(), 1, copy.getValue().getMaxStackSize()));
             } else if (!menu.getCarried().isEmpty()) {
                 return false;
             }

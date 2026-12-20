@@ -279,7 +279,6 @@ public class REIConfigScreen extends me.shedaniel.rei.impl.client.gui.screen.REI
         if (this.focusedKeycodeOption != null && this.partialKeycode != null) {
             if (this.partialKeycode.isUnknown()) {
                 this.partialKeycode.setKeyCode(InputConstants.Type.MOUSE.getOrCreate(event.button()));
-            } else if (this.partialKeycode.getType() == InputConstants.Type.KEYSYM) {
             } else if (this.partialKeycode.getType() == InputConstants.Type.KEYBOARD) {
                 Modifier modifier = this.partialKeycode.getModifier();
                 int code = this.partialKeycode.getKeyCode().getValue();
@@ -360,7 +359,6 @@ public class REIConfigScreen extends me.shedaniel.rei.impl.client.gui.screen.REI
                     this.partialKeycode.setKeyCode(InputConstants.getKey(event));
                 } else {
                     Modifier modifier = this.partialKeycode.getModifier();
-                    if (this.partialKeycode.getType() == InputConstants.Type.KEYSYM) {
                     if (this.partialKeycode.getType() == InputConstants.Type.KEYBOARD) {
                         int code = this.partialKeycode.getKeyCode().getValue();
                         if (Util.getPlatform() == Util.OS.OSX ? code == 343 || code == 347 : code == 341 || code == 345) {

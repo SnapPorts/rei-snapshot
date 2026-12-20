@@ -142,7 +142,7 @@ public class WarningAndErrorScreen extends REIScreen {
         } else {
             graphics.drawCenteredString(this.font, "Errors during Roughly Enough Items' " + action, this.width / 2, 16, 0xFFFFFFFF);
         }
-        this.buttonExit.extractRenderState(graphics, int_1, int_2, float_1);
+        this.buttonExit.extractRenderState(graphics);
     }
     
     private static class StringEntryListWidget extends DynamicErrorFreeEntryListWidget<StringItem> {
@@ -236,7 +236,7 @@ public class WarningAndErrorScreen extends REIScreen {
         @Override
         public List<? extends NarratableEntry> narratables() {
             return ImmutableList.of(new NarratableEntry() {
-                public NarrationPriority narrationPriority() {
+                public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
                     return NarrationPriority.HOVERED;
                 }
                 
@@ -288,9 +288,8 @@ public class WarningAndErrorScreen extends REIScreen {
         @Override
         public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
             if (contains && event.button() == 0) {
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
                 try {
-                    Util.getPlatform().openUri(new URI(link));
                     com.mojang.blaze3d.Blaze3D.openUri(new URI(link));
                     return true;
                 } catch (URISyntaxException e) {
@@ -303,7 +302,7 @@ public class WarningAndErrorScreen extends REIScreen {
         @Override
         public List<? extends NarratableEntry> narratables() {
             return ImmutableList.of(new NarratableEntry() {
-                public NarrationPriority narrationPriority() {
+                public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
                     return NarrationPriority.HOVERED;
                 }
                 

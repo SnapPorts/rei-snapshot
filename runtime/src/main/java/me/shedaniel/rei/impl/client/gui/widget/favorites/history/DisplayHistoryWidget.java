@@ -111,7 +111,7 @@ public class DisplayHistoryWidget extends WidgetWithBounds implements DraggableC
         double onBoardingHeight = this.height.value();
         
         if (entries.isEmpty() && draggingDisplay && Math.round(onBoardingHeight) > 0) {
-            double lastProgress = Math.pow(Mth.clamp(onBoardingHeight / Math.min(parent.excludedBounds.height, 80D), 0, 1), 7);
+            double lastProgress = Math.pow(me.shedaniel.rei.api.common.util.SafeMath.clamp(onBoardingHeight / Math.min(parent.excludedBounds.height, 80D), 0, 1), 7);
             float opacity = (Mth.cos((float) (System.currentTimeMillis() % 1000 / 500F * Math.PI)) + 1) / 2f;
             if (ConfigObject.getInstance().isReducedMotion()) opacity = 0.75F;
             int alpha = (int) (0x50 * lastProgress) + (int) (0x42 * lastProgress * opacity);
@@ -134,7 +134,7 @@ public class DisplayHistoryWidget extends WidgetWithBounds implements DraggableC
         
         for (float x = x1 - offset[0]; x < x2; x += 7) {
             graphics.pose().pushMatrix();
-            graphics.pose().translate(Mth.clamp(x, x1, x2), 0);
+            graphics.pose().translate(me.shedaniel.rei.api.common.util.SafeMath.clamp(x, x1, x2), 0);
             graphics.fillGradient(0, y, 4, y + 1, color, color);
             graphics.pose().popMatrix();
         }
@@ -147,7 +147,7 @@ public class DisplayHistoryWidget extends WidgetWithBounds implements DraggableC
         
         for (float y = y1 - offset[0]; y < y2; y += 7) {
             graphics.pose().pushMatrix();
-            graphics.pose().translate(0, Mth.clamp(y, y1, y2));
+            graphics.pose().translate(0, me.shedaniel.rei.api.common.util.SafeMath.clamp(y, y1, y2));
             graphics.fillGradient(x, 0, x + 1, 4, color, color);
             graphics.pose().popMatrix();
         }
@@ -287,7 +287,6 @@ public class DisplayHistoryWidget extends WidgetWithBounds implements DraggableC
             }
         }
         
-        if (ConfigObject.getInstance().getFavoriteKeyCode().matchesKey(event.key(), event.scancode())) {
         if (ConfigObject.getInstance().getFavoriteKeyCode().matchesKey(event.key(), event.keycode())) {
             Point mouse = PointHelper.ofMouse();
             

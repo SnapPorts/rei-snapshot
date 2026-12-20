@@ -381,7 +381,7 @@ public class ConfigObjectImpl implements ConfigObject, ConfigData {
     
     public boolean setEntrySize(double entrySize) {
         double original = advanced.accessibility.entrySize;
-        return (advanced.accessibility.entrySize = Mth.clamp(entrySize, 0.25, 4)) != original;
+        return (advanced.accessibility.entrySize = me.shedaniel.rei.api.common.util.SafeMath.clamp(entrySize, 0.25, 4)) != original;
     }
     
     @Override
@@ -507,25 +507,25 @@ public class ConfigObjectImpl implements ConfigObject, ConfigData {
     @ApiStatus.Experimental
     @Override
     public double getHorizontalEntriesBoundariesPercentage() {
-        return Mth.clamp(appearance.horizontalEntriesBoundaries, 0.1, 1);
+        return me.shedaniel.rei.api.common.util.SafeMath.clamp(appearance.horizontalEntriesBoundaries, 0.1, 1);
     }
     
     @ApiStatus.Experimental
     @Override
     public double getVerticalEntriesBoundariesPercentage() {
-        return Mth.clamp(appearance.verticalEntriesBoundaries, 0.1, 1);
+        return me.shedaniel.rei.api.common.util.SafeMath.clamp(appearance.verticalEntriesBoundaries, 0.1, 1);
     }
     
     @ApiStatus.Experimental
     @Override
     public double getHorizontalEntriesBoundariesColumns() {
-        return Mth.clamp(appearance.horizontalEntriesBoundariesColumns, 1, 1000);
+        return me.shedaniel.rei.api.common.util.SafeMath.clamp(appearance.horizontalEntriesBoundariesColumns, 1, 1000);
     }
     
     @ApiStatus.Experimental
     @Override
     public double getVerticalEntriesBoundariesRows() {
-        return Mth.clamp(appearance.verticalEntriesBoundariesRows, 1, 1000);
+        return me.shedaniel.rei.api.common.util.SafeMath.clamp(appearance.verticalEntriesBoundariesRows, 1, 1000);
     }
     
     @Override
@@ -541,12 +541,12 @@ public class ConfigObjectImpl implements ConfigObject, ConfigData {
     @ApiStatus.Experimental
     @Override
     public double getFavoritesHorizontalEntriesBoundariesPercentage() {
-        return Mth.clamp(appearance.favoritesHorizontalEntriesBoundaries, 0.1, 1);
+        return me.shedaniel.rei.api.common.util.SafeMath.clamp(appearance.favoritesHorizontalEntriesBoundaries, 0.1, 1);
     }
     
     @Override
     public double getFavoritesHorizontalEntriesBoundariesColumns() {
-        return Mth.clamp(appearance.favoritesHorizontalEntriesBoundariesColumns, 1, 1000);
+        return me.shedaniel.rei.api.common.util.SafeMath.clamp(appearance.favoritesHorizontalEntriesBoundariesColumns, 1, 1000);
     }
     
     @Override
@@ -598,9 +598,6 @@ public class ConfigObjectImpl implements ConfigObject, ConfigData {
     
     public static class KeyBindings {
         public boolean useNativeKeybinds;
-        public ModifierKeyCode recipeKeybind = ModifierKeyCode.of(InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_R), Modifier.none());
-        public ModifierKeyCode usageKeybind = ModifierKeyCode.of(InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_U), Modifier.none());
-        public ModifierKeyCode hideKeybind = ModifierKeyCode.of(InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_O), Modifier.of(false, true, false));
         public ModifierKeyCode recipeKeybind = ModifierKeyCode.of(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_R), Modifier.none());
         public ModifierKeyCode usageKeybind = ModifierKeyCode.of(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_U), Modifier.none());
         public ModifierKeyCode hideKeybind = ModifierKeyCode.of(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_O), Modifier.of(false, true, false));
@@ -608,9 +605,6 @@ public class ConfigObjectImpl implements ConfigObject, ConfigData {
         public ModifierKeyCode nextPageKeybind = ModifierKeyCode.unknown();
         public ModifierKeyCode focusSearchFieldKeybind = ModifierKeyCode.unknown();
         public ModifierKeyCode copyRecipeIdentifierKeybind = ModifierKeyCode.of(InputConstants.Type.MOUSE.getOrCreate(InputConstants.MOUSE_BUTTON_MIDDLE), Modifier.none());
-        public ModifierKeyCode favoriteKeybind = ModifierKeyCode.of(InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_A), Modifier.none());
-        public ModifierKeyCode exportImageKeybind = ModifierKeyCode.of(InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_F8), Modifier.none());
-        public ModifierKeyCode previousScreenKeybind = ModifierKeyCode.of(InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_BACKSPACE), Modifier.none());
         public ModifierKeyCode favoriteKeybind = ModifierKeyCode.of(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_A), Modifier.none());
         public ModifierKeyCode exportImageKeybind = ModifierKeyCode.of(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_F8), Modifier.none());
         public ModifierKeyCode previousScreenKeybind = ModifierKeyCode.of(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_BACKSPACE), Modifier.none());

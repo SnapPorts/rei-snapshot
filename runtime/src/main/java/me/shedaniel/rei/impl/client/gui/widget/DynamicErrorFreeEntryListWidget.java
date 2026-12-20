@@ -39,7 +39,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -97,7 +97,7 @@ public abstract class DynamicErrorFreeEntryListWidget<E extends DynamicErrorFree
             this.headerHeight = 0;
     }
     
-    public NarrationPriority narrationPriority() {
+    public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
         if (this.isFocused()) {
             return NarrationPriority.FOCUSED;
         } else {
@@ -260,22 +260,22 @@ public abstract class DynamicErrorFreeEntryListWidget<E extends DynamicErrorFree
         this.renderList(graphics, rowLeft, startY, mouseX, mouseY, delta);
         this.renderHoleBackground(graphics, 0, this.top, 255, 255);
         this.renderHoleBackground(graphics, this.bottom, this.height, 255, 255);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, Screen.HEADER_SEPARATOR, this.left, this.top - 2, 0.0F, 0.0F, this.width, 2, 32, 2);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, Screen.FOOTER_SEPARATOR, this.left, this.bottom, 0.0F, 0.0F, this.width, 2, 32, 2);
+        graphics.blit(GuiPipeline.TEXTURED, Screen.HEADER_SEPARATOR, this.left, this.top - 2, 0.0F, 0.0F, this.width, 2, 32, 2);
+        graphics.blit(GuiPipeline.TEXTURED, Screen.FOOTER_SEPARATOR, this.left, this.bottom, 0.0F, 0.0F, this.width, 2, 32, 2);
         int maxScroll = this.getMaxScroll();
         this.renderScrollBar(graphics, maxScroll, scrollbarPosition, int_4);
         this.renderDecorations(graphics, mouseX, mouseY);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        render(GuiGraphics.of(graphics), mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        render(GuiGraphics.of(graphics), graphics.mouseX(), graphics.mouseY(), 0.0F);
     }
     
     protected void renderScrollBar(GuiGraphics graphics, int maxScroll, int scrollbarPositionMinX, int scrollbarPositionMaxX) {
         if (maxScroll > 0) {
             int height = ((this.bottom - this.top) * (this.bottom - this.top)) / this.getMaxScrollPosition();
-            height = Mth.clamp(height, 32, this.bottom - this.top - 8);
+            height = me.shedaniel.rei.api.common.util.SafeMath.clamp(height, 32, this.bottom - this.top - 8);
             int y = (int) this.getScroll() * (this.bottom - this.top - height) / maxScroll + this.top;
             if (y < this.top) {
                 y = this.top;
@@ -329,7 +329,7 @@ public abstract class DynamicErrorFreeEntryListWidget<E extends DynamicErrorFree
     }
     
     public void capYPosition(double double_1) {
-        this.scroll = Mth.clamp(double_1, 0.0F, this.getMaxScroll());
+        this.scroll = me.shedaniel.rei.api.common.util.SafeMath.clamp(double_1, 0.0F, this.getMaxScroll());
     }
     
     protected int getMaxScroll() {
@@ -391,7 +391,7 @@ public abstract class DynamicErrorFreeEntryListWidget<E extends DynamicErrorFree
             } else {
                 double double_5 = Math.max(1, this.getMaxScroll());
                 int int_2 = this.bottom - this.top;
-                int int_3 = Mth.clamp((int) ((float) (int_2 * int_2) / (float) this.getMaxScrollPosition()), 32, int_2 - 8);
+                int int_3 = me.shedaniel.rei.api.common.util.SafeMath.clamp((int) ((float) (int_2 * int_2) / (float) this.getMaxScrollPosition()), 32, int_2 - 8);
                 double double_6 = Math.max(1.0D, double_5 / (double) (int_2 - int_3));
                 this.capYPosition(this.getScroll() + deltaY * double_6);
             }
@@ -432,7 +432,7 @@ public abstract class DynamicErrorFreeEntryListWidget<E extends DynamicErrorFree
     protected void moveSelection(int int_1) {
         if (!this.children().isEmpty()) {
             int int_2 = this.children().indexOf(this.getSelectedItem());
-            int int_3 = Mth.clamp(int_2 + int_1, 0, this.getItemCount() - 1);
+            int int_3 = me.shedaniel.rei.api.common.util.SafeMath.clamp(int_2 + int_1, 0, this.getItemCount() - 1);
             E itemListWidget$Item_1 = this.children().get(int_3);
             this.selectItem(itemListWidget$Item_1);
             this.ensureVisible(itemListWidget$Item_1);
@@ -571,7 +571,7 @@ public abstract class DynamicErrorFreeEntryListWidget<E extends DynamicErrorFree
         
         void updateNarration(NarrationElementOutput narrationElementOutput) {
             List<? extends NarratableEntry> list = this.narratables();
-            Screen.NarratableSearchResult narratableSearchResult = Screen.findNarratableWidget(list, this.lastNarratable);
+            Screen.NarratableSearchResult narratableSearchResult = Screen.findNarratableWidget(list, this.lastNarratable, net.minecraft.client.gui.narration.NarrationTrigger.SYSTEM);
             if (narratableSearchResult != null) {
                 if (narratableSearchResult.priority().isTerminal()) {
                     this.lastNarratable = narratableSearchResult.entry();

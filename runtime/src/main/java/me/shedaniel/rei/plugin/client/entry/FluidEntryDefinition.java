@@ -126,14 +126,14 @@ public class FluidEntryDefinition implements EntryDefinition<FluidStack>, EntryS
     @Override
     public FluidStack normalize(EntryStack<FluidStack> entry, FluidStack value) {
         Fluid fluid = value.getFluid();
-        if (fluid instanceof FlowingFluid flowingFluid) fluid = flowingFluid.getSource();
+        if (fluid instanceof FlowingFluid flowingFluid) fluid = flowingFluid.getSource().getType();
         return FluidStack.create(fluid, FluidStack.bucketAmount(), value.getPatch());
     }
     
     @Override
     public FluidStack wildcard(EntryStack<FluidStack> entry, FluidStack value) {
         Fluid fluid = value.getFluid();
-        if (fluid instanceof FlowingFluid) fluid = ((FlowingFluid) fluid).getSource();
+        if (fluid instanceof FlowingFluid) fluid = ((FlowingFluid) fluid).getSource().getType();
         return FluidStack.create(fluid, FluidStack.bucketAmount());
     }
     
@@ -141,8 +141,9 @@ public class FluidEntryDefinition implements EntryDefinition<FluidStack>, EntryS
     @Nullable
     public ItemStack cheatsAs(EntryStack<FluidStack> entry, FluidStack value) {
         if (value.isEmpty()) return ItemStack.EMPTY;
-        Item bucket = value.getFluid().getBucket();
-        if (bucket == null) return ItemStack.EMPTY;
+        var bucketKey = value.getFluid().getBucket();
+        Item bucket = bucketKey == null ? null : BuiltInRegistries.ITEM.getValue(bucketKey);
+        if (bucket == null || bucket == net.minecraft.world.item.Items.AIR) return ItemStack.EMPTY;
         return new ItemStack(bucket);
     }
     
@@ -235,7 +236,7 @@ public class FluidEntryDefinition implements EntryDefinition<FluidStack>, EntryS
                     .overlay(OverlayTexture.NO_OVERLAY)
                     .alpha(0xff)
                     .normal(graphics.pose(), 0, 0, 0)
-                    .position(graphics.pose(), bounds.x, bounds.getMaxY() - bounds.height * Mth.clamp(entry.get(EntryStack.Settings.FLUID_RENDER_RATIO), 0, 1), bounds.getMaxX(), bounds.getMaxY(), 0)
+                    .position(graphics.pose(), bounds.x, bounds.getMaxY() - bounds.height * me.shedaniel.rei.api.common.util.SafeMath.clamp(entry.get(EntryStack.Settings.FLUID_RENDER_RATIO), 0, 1), bounds.getMaxX(), bounds.getMaxY(), 0)
                     .next(TextureAtlas.LOCATION_BLOCKS);*/
         }
         

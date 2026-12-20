@@ -269,8 +269,6 @@ public final class ClientRecipeFallback {
             // RecipeDisplayEntry objects (with self-consistent RecipeDisplayIds) that a dedicated
             // server would send through the recipe book.
             RecipeManager recipeManager = new RecipeManager(registryAccess);
-            recipeManager.reload(new PreparableReloadListener.SharedState(dataManager), Runnable::run,
-                    CompletableFuture::completedFuture, Runnable::run).join();
             // reload() only parses recipes; the recipe-display index is built separately by
             // finalizeRecipeLoading, exactly as the server does before sending the recipe book.
             // In 26.4, RecipeManager parses recipes directly from the registryAccess provider.

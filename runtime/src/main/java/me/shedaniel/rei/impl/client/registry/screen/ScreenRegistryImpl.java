@@ -330,8 +330,9 @@ public class ScreenRegistryImpl implements ScreenRegistry {
             @Override
             public CompoundEventResult<EntryStack<?>> provide(Screen screen, Point mouse) {
                 if (screen instanceof AbstractContainerScreen<?> containerScreen) {
-                    if (containerScreen.hoveredSlot != null && !containerScreen.hoveredSlot.getItem().isEmpty())
-                        return CompoundEventResult.interruptTrue(EntryStacks.of(containerScreen.hoveredSlot.getItem()));
+                    var hovered = containerScreen.getHoveredSlot();
+                    if (hovered != null && !hovered.slot().getItem().isEmpty())
+                        return CompoundEventResult.interruptTrue(EntryStacks.of(hovered.slot().getItem()));
                 }
                 return CompoundEventResult.pass();
             }

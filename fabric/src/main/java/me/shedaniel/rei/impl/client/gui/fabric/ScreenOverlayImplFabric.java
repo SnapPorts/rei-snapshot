@@ -76,8 +76,7 @@ public class ScreenOverlayImplFabric extends ScreenOverlayImpl {
             return;
         }
         graphics.pose().pushMatrix();
-        graphics.tooltip(Minecraft.getInstance().font, lines, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, tooltipStyle);
-        graphics.tooltip(Minecraft.getInstance().font, lines, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, tooltipStyle, lines.size() > 1);
+        graphics.tooltip(Minecraft.getInstance().font, lines, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, tooltipStyle, lines.size() > 1 ? 2 : 0);
         graphics.pose().popMatrix();
     }
 }

@@ -37,7 +37,7 @@ public abstract class REIScreen extends Screen {
     }
 
     public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        extractBackground(graphics, mouseX, mouseY, delta);
+        extractBackground(graphics);
     }
 
     public void renderTransparentBackground(GuiGraphics graphics) {
@@ -45,8 +45,8 @@ public abstract class REIScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
-        render(GuiGraphics.of(graphics), mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        render(GuiGraphics.of(graphics), graphics.mouseX(), graphics.mouseY(), 0.0F);
     }
 }

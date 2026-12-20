@@ -61,7 +61,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import me.shedaniel.rei.api.common.util.Pair;
 import org.jetbrains.annotations.ApiStatus;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 import java.util.Objects;
@@ -151,8 +150,7 @@ public class OverlaySearchField extends TextFieldWidget implements TextFieldWidg
     }
     
     private void drawHint(GuiGraphics graphics, int mouseX, int mouseY) {
-        boolean mouseDown = GLFW.glfwGetMouseButton(Minecraft.getInstance().getWindow().handle(), GLFW.GLFW_MOUSE_BUTTON_LEFT) != 0;
-        boolean mouseDown = Minecraft.getInstance().mouseHandler.isLeftPressed();
+        boolean mouseDown = me.shedaniel.rei.RoughlyEnoughItemsCoreClient.isLeftMousePressed;
         boolean clicking = false;
         if (mouseDown != previouslyClicking) {
             previouslyClicking = mouseDown;
@@ -291,7 +289,7 @@ public class OverlaySearchField extends TextFieldWidget implements TextFieldWidg
             else if (getManhattanDistance(lastClickedDetails.getSecond(), new Point(event.x(), event.y())) <= 25) {
                 lastClickedDetails = null;
                 isHighlighting = !isHighlighting;
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
             } else {
                 lastClickedDetails = new Pair<>(System.currentTimeMillis(), new Point(event.x(), event.y()));
             }
@@ -339,7 +337,6 @@ public class OverlaySearchField extends TextFieldWidget implements TextFieldWidg
     
     @Override
     public boolean charTyped(CharacterEvent event) {
-        if (isMain && System.currentTimeMillis() - keybindFocusTime < 1000 && keybindFocusKey != -1 && InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), keybindFocusKey)) {
         if (isMain && System.currentTimeMillis() - keybindFocusTime < 1000 && keybindFocusKey != -1 && InputConstants.isKeyDown(keybindFocusKey)) {
             keybindFocusTime = -1;
             keybindFocusKey = -1;

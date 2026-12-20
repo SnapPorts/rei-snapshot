@@ -147,13 +147,6 @@ public class RoughlyEnoughItemsCoreClient {
             if (client.level != null) {
                 return SlotDisplayContext.fromLevel(client.level);
             }
-            ContextMap.Builder builder = new ContextMap.Builder()
-                    .withParameter(SlotDisplayContext.REGISTRIES, Internals.getRegistryAccess());
-            ClientPacketListener connection = client.getConnection();
-            if (connection != null) {
-                builder.withParameter(SlotDisplayContext.FUEL_VALUES, connection.fuelValues());
-            }
-            return builder.create(SlotDisplayContext.CONTEXT);
             return ContextMap.builder()
                     .set(SlotDisplayContext.REGISTRIES, Internals.getRegistryAccess())
                     .buildAndValidate(SlotDisplayContext.CONTEXT);

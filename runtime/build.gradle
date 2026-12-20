@@ -19,7 +19,6 @@ dependencies {
     api("dev.architectury:architectury:${architectury_version}")
     compileOnly(annotationProcessor("org.projectlombok:lombok:1.18.40"))
     compileOnly(project(path: ":api"))
-    compileOnly(files(project(":api").tasks.named("jar")))
     compileOnly(files(rootProject.project(":api").tasks.named("jar")))
     testImplementation(project(path: ":api"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.8.2")

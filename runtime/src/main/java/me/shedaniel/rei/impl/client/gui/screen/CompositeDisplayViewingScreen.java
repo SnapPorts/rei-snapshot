@@ -107,8 +107,8 @@ public class CompositeDisplayViewingScreen extends AbstractDisplayViewingScreen 
         int largestHeight = height - 40;
         DisplayCategory<Display> category = getCurrentCategory();
         DisplaySpec display = categoryMap.get(category).get(selectedRecipeIndex);
-        int guiWidth = Mth.clamp(category.getDisplayWidth(display.provideInternalDisplay()) + 30, 0, largestWidth) + 100;
-        int guiHeight = Mth.clamp(category.getDisplayHeight() + 40, 166, largestHeight);
+        int guiWidth = me.shedaniel.rei.api.common.util.SafeMath.clamp(category.getDisplayWidth(display.provideInternalDisplay()) + 30, 0, largestWidth) + 100;
+        int guiHeight = me.shedaniel.rei.api.common.util.SafeMath.clamp(category.getDisplayHeight() + 40, 166, largestHeight);
         this.bounds = new Rectangle(width / 2 - guiWidth / 2, height / 2 - guiHeight / 2, guiWidth, guiHeight);
         
         List<EntryIngredient> workstations = CategoryRegistry.getInstance().get(category.getCategoryIdentifier()).getWorkstations();
@@ -339,7 +339,6 @@ public class CompositeDisplayViewingScreen extends AbstractDisplayViewingScreen 
     
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (ConfigObject.getInstance().getNextPageKeybind().matchesKey(event.key(), event.scancode())) {
         if (ConfigObject.getInstance().getNextPageKeybind().matchesKey(event.key(), event.keycode())) {
             if (categoryMap.get(categories.get(selectedCategoryIndex)).size() > 1) {
                 selectedRecipeIndex++;
@@ -349,7 +348,6 @@ public class CompositeDisplayViewingScreen extends AbstractDisplayViewingScreen 
                 return true;
             }
             return false;
-        } else if (ConfigObject.getInstance().getPreviousPageKeybind().matchesKey(event.key(), event.scancode())) {
         } else if (ConfigObject.getInstance().getPreviousPageKeybind().matchesKey(event.key(), event.keycode())) {
             if (categoryMap.get(categories.get(selectedCategoryIndex)).size() > 1) {
                 selectedRecipeIndex--;

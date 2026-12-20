@@ -38,7 +38,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -255,7 +255,7 @@ public class ButtonWidget extends Button {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (containsMouse(event.x(), event.y()) && isEnabled() && event.button() == 0) {
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
             onClick();
             return true;
         }
@@ -268,7 +268,7 @@ public class ButtonWidget extends Button {
             if (event.key() != 257 && event.key() != 32 && event.key() != 335) {
                 return false;
             } else {
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
                 onClick();
                 return true;
             }
@@ -288,6 +288,6 @@ public class ButtonWidget extends Button {
     protected void renderBackground(GuiGraphics graphics, int x, int y, int width, int height, boolean focused, boolean dark, Color color) {
         WidgetSprites sprites = dark ? DARK_SPRITES : SPRITES;
         Identifier texture = sprites.get(this.isEnabled(), focused);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, x, y, width, height, color.getColor());
+        graphics.blitSprite(GuiPipeline.TEXTURED, texture, x, y, width, height, color.getColor());
     }
 }
